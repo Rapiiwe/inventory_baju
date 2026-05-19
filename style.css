@@ -1,0 +1,618 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   DESIGN VARIABLES (MAGIC UI DESIGN SYSTEM)
+   ========================================================================== */
+:root {
+    --bg-color: #030712; /* Slate 950 */
+    --card-bg: rgba(17, 24, 39, 0.65); /* Translucent Slate 900 */
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-border-hover: rgba(168, 85, 247, 0.4); /* Neon Violet */
+    
+    --text-primary: #f3f4f6; /* Slate 100 */
+    --text-secondary: #9ca3af; /* Slate 400 */
+    --text-muted: #6b7280; /* Slate 500 */
+
+    /* Gradients */
+    --primary-gradient: linear-gradient(135deg, #a855f7 0%, #6366f1 100%); /* Violet to Indigo */
+    --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%); /* Emerald */
+    --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); /* Red */
+    --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); /* Amber */
+    
+    --glow-color: rgba(139, 92, 246, 0.15);
+    --accent-cyan: #06b6d4;
+    --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ==========================================================================
+   GLOBAL STYLES & BACKGROUND PATTERN
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    /* Magic UI Grid Pattern */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center top;
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Magic UI Radial Gradient Glow */
+body::before {
+    content: '';
+    position: fixed;
+    top: -10%;
+    left: 20%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.18), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(3, 7, 18, 0.9);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.3);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.6);
+}
+
+/* ==========================================================================
+   NAVBAR (GLASSMORPHIC)
+   ========================================================================== */
+.navbar {
+    background: rgba(3, 7, 18, 0.7) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--card-border) !important;
+    padding: 14px 24px !important;
+}
+
+.navbar-brand-gradient {
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.025em;
+    background: linear-gradient(135deg, #c084fc 0%, #6366f1 50%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+}
+
+.navbar-user-tag {
+    color: var(--text-primary) !important;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   SIDEBAR (VIBRANT NAV)
+   ========================================================================== */
+.sidebar-container {
+    background: rgba(10, 15, 30, 0.4);
+    border-right: 1px solid var(--card-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 24px 12px;
+    min-height: calc(100vh - 66px);
+}
+
+@media(max-width: 768px) {
+    .sidebar-container {
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--card-border);
+    }
+}
+
+.sidebar-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+.sidebar-nav-link i {
+    font-size: 16px;
+    transition: transform 0.25s ease;
+}
+
+.sidebar-nav-link:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-nav-link:hover i {
+    transform: translateX(2px);
+}
+
+.sidebar-nav-link.active {
+    color: #fff;
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.1);
+}
+
+/* ==========================================================================
+   GLASS CARDS (MAGIC CARDS)
+   ========================================================================== */
+.card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-radius: 16px !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    border-color: var(--card-border-hover) !important;
+    box-shadow: 0 8px 36px 0 rgba(139, 92, 246, 0.12) !important;
+}
+
+.card-header {
+    background: rgba(255, 255, 255, 0.02) !important;
+    border-bottom: 1px solid var(--card-border) !important;
+    padding: 16px 24px !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+}
+
+/* ==========================================================================
+   BUTTONS (GRADIENT & GLOW)
+   ========================================================================== */
+.btn {
+    border-radius: 10px !important;
+    padding: 8px 18px !important;
+    font-weight: 600 !important;
+    transition: all 0.25s ease !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn:active {
+    transform: scale(0.97) !important;
+}
+
+/* Override Success */
+.btn-success {
+    background: var(--success-gradient) !important;
+    border: none !important;
+    color: #fff !important;
+}
+.btn-success:hover {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4) !important;
+    opacity: 0.95;
+}
+
+/* Override Primary */
+.btn-primary {
+    background: var(--primary-gradient) !important;
+    border: none !important;
+    color: #fff !important;
+}
+.btn-primary:hover {
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4) !important;
+    opacity: 0.95;
+}
+
+/* Override Danger */
+.btn-danger {
+    background: var(--danger-gradient) !important;
+    border: none !important;
+    color: #fff !important;
+}
+.btn-danger:hover {
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4) !important;
+    opacity: 0.95;
+}
+
+/* Outline Buttons */
+.btn-outline-primary {
+    border: 1px solid rgba(139, 92, 246, 0.5) !important;
+    color: #c084fc !important;
+    background: transparent !important;
+}
+.btn-outline-primary:hover {
+    background: var(--primary-gradient) !important;
+    color: white !important;
+    border-color: transparent !important;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.3) !important;
+}
+
+.btn-outline-danger {
+    border: 1px solid rgba(239, 68, 68, 0.5) !important;
+    color: #fca5a5 !important;
+    background: transparent !important;
+}
+.btn-outline-danger:hover {
+    background: var(--danger-gradient) !important;
+    color: white !important;
+    border-color: transparent !important;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3) !important;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--card-border) !important;
+    color: var(--text-primary) !important;
+}
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ==========================================================================
+   FORMS & INPUTS (GLASSY INPUTS)
+   ========================================================================== */
+.form-label {
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-control, .form-select {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid var(--card-border) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted) !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25) !important;
+    outline: none !important;
+}
+
+/* Select option styling in dark mode */
+.form-select option {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   TABLES (CLEAN TRANSPARENT)
+   ========================================================================== */
+.table-responsive {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table {
+    margin-bottom: 0 !important;
+    background: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+.table th {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 12px !important;
+    letter-spacing: 0.05em !important;
+    border-bottom: 1px solid var(--card-border) !important;
+    padding: 16px 20px !important;
+}
+
+.table td {
+    padding: 16px 20px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+    color: var(--text-primary) !important;
+    background: transparent !important;
+}
+
+.table-hover tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+    color: #fff !important;
+}
+
+/* ==========================================================================
+   LOGIN CARD / GATEWAY
+   ========================================================================== */
+.login-body {
+    height: 100vh;
+    background-color: var(--bg-color);
+    /* Custom pattern for login */
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(168, 85, 247, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.12) 0px, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-family);
+    overflow: hidden;
+}
+
+.login-card {
+    background: rgba(17, 24, 39, 0.65) !important;
+    border: 1px solid var(--card-border) !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    width: 380px !important;
+    padding: 40px !important;
+    border-radius: 20px !important;
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.login-card h2 {
+    color: #fff;
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: -0.025em;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid var(--card-border) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.login-card input:focus {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25) !important;
+    outline: none !important;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px !important;
+    background: var(--primary-gradient) !important;
+    border: none !important;
+    color: white !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.3) !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-login:hover {
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.5) !important;
+    transform: translateY(-1px);
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.login-footer a {
+    color: #c084fc;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Alert States in Login */
+.login-error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #f87171;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 13.5px;
+}
+
+.login-success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #34d399;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 13.5px;
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION (MAGIC TOAST)
+   ========================================================================== */
+#toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.magic-toast {
+    background: rgba(17, 24, 39, 0.85);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 16px 20px;
+    border-radius: 12px;
+    color: var(--text-primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    min-width: 320px;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+    opacity: 0;
+}
+
+.magic-toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.magic-toast-icon {
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.magic-toast-body {
+    flex-grow: 1;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.magic-toast-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+}
+
+.magic-toast-close:hover {
+    color: var(--text-primary);
+}
+
+.magic-toast-success {
+    border-left: 4px solid #10b981;
+}
+.magic-toast-success .magic-toast-icon {
+    color: #10b981;
+}
+
+.magic-toast-error {
+    border-left: 4px solid #ef4444;
+}
+.magic-toast-error .magic-toast-icon {
+    color: #ef4444;
+}
+
+/* ==========================================================================
+   STATISTICAL GLOW CARDS
+   ========================================================================== */
+.stat-card-glow-primary {
+    border-left: 4px solid #a855f7 !important;
+}
+.stat-card-glow-success {
+    border-left: 4px solid #10b981 !important;
+}
+.stat-card-glow-info {
+    border-left: 4px solid #06b6d4 !important;
+}
+.stat-card-glow-danger {
+    border-left: 4px solid #ef4444 !important;
+}
+
+.stat-card-glow-primary:hover {
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.18) !important;
+}
+.stat-card-glow-success:hover {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.18) !important;
+}
+.stat-card-glow-info:hover {
+    border-color: #06b6d4 !important;
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.18) !important;
+}
+.stat-card-glow-danger:hover {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.18) !important;
+}
+
+/* ==========================================================================
+   ANIMATIONS & MISC
+   ========================================================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-section {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.badge-custom {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.alert-bootstrap-custom {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    border-radius: 12px;
+}
